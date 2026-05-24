@@ -1,0 +1,54 @@
+{% extends 'django_blog_app/base.html' %} {% block title %} Admin Dashboard -
+BlogFlare {% endblock %} {% block content %}
+
+<div class="container my-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2>Dashboard</h2>
+    <a class="btn btn-primary" href="{% url 'New_Post' %}">Create a Post</a>
+  </div>
+
+  {% if posts %}
+  <div class="card shadow-sm">
+    <table class="table dashboard-table table-hover mb-0">
+      <thead>
+        <tr>
+          <th>#</th>
+          <th>Post Title</th>
+          <th>Post Author</th>
+          <th>Post Creation Date</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        {% for post in posts %}
+        <tr>
+          <td>{{ forloop.counter }}</td>
+          <td>
+            <a href="{% url 'Post_Details' post.ps_slug %}" target="_blank"
+              >{{ post.ps_title }}</a
+            >
+          </td>
+          <td>{{ post.ps_author }}</td>
+          <td>{{ post.ps_created_at|date:'d M Y' }}</td>
+          <td>
+            <a href="{% url 'Edit_Post' post.pk %}" class="btn-edit me-1"
+              ><button class="btn btn-warning">Update</button></a
+            >
+            <a class="btn-del" href="{% url 'Delete_Post' post.pk %}"
+              ><button class="btn btn-danger">Delete</button></a
+            >
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% else %}
+  <p class="text-muted text-center py-4">
+    No Posts Available... <a href="{% url 'New_Post' %}">Create One</a>
+  </p>
+  {% endif %}
+</div>
+
+{% endblock %}

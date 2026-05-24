@@ -1,0 +1,36 @@
+{% extends 'django_blog_app/base.html' %} {% block title %} Admin Login -
+BlogFlare {% endblock %} {% block content %}
+<div class="container my-5">
+  <div class="row justify-content-center">
+    <div class="col-md-4">
+      <div class="form-card text-center">
+        <p class="h2 text-primary fst-italic mb-1">Admin Login</p>
+        <p class="text-muted mb-4 bg-warning">
+          Note: Only Admins have access to the Admin Dashboard
+        </p>
+
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3 text-start">
+            <label class="form-label fw-semibold">Username: </label>
+            {{ form.username }}
+          </div>
+
+          <div class="mb-4 text-start">
+            <label class="form-label fw-semibold">Password:</label>
+            {{ form.password }}
+          </div>
+
+          <button type="submit" class="btn btn-success rounded-3">Login</button>
+        </form>
+
+        <a href="{% url 'home' %}" class="btn btn-link btn-sm mt-3"
+          ><button class="btn btn-info">Back to Blogs Page</button></a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,100 @@
+{% extends 'django_blog_app/base.html' %} {% block title %}Home Page -
+BlogFlare{% endblock %} {% block content %}
+
+<div class="d-flex flex-column min-vh-100">
+  <div class="hero text-center">
+    <div class="container">
+      <p class="h1 text-primary fst-italic fw-semibold">Welcome to BlogFlare</p>
+      <p class="fs-5 fw-bold" style="color: rgb(0, 0, 0)">
+        A little bit of everything. Dive into a mix of stories, ideas, and
+        perspectives on absolutely any topic.
+      </p>
+    </div>
+  </div>
+
+  <div class="container flex-grow-1">
+    <div class="mb-4 d-flex gap-2 justify-content-center flex-wrap">
+      <a
+        href="{% url 'home' %}"
+        class="btn {% if not selected_category %} btn-primary {% else %} btn-outline-primary {% endif %} btn-sm"
+        >All</a
+      >
+      {% for cat in categories %}
+      <a
+        href="?category={{ cat.name|urlencode }}"
+        class="btn {% if selected_category == cat.name %} btn-primary {% else %} btn-outline-primary {% endif %} btn-sm"
+        >{{ cat.name }}</a
+      >
+      {% endfor %}
+    </div>
+
+    {% if posts %}
+    <div class="row row-cols-1 row-cols-md-3 g-4">
+      {% for post in page_ob %}
+      <div class="col">
+        <div class="card post-card rounded-3 shadow-lg h-100 overflow-hidden">
+          <div class="ratio ratio-4x3">
+            {% if post.ps_image %}
+            <img
+              src="{{ post.ps_image.url }}"
+              alt="{{ post.ps_title }}"
+              class="object-fit-cover"
+            />
+            {% else %}
+            <div
+              style="
+                background: #e8f0fe;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 3rem;
+              "
+            >
+              📷
+            </div>
+            {% endif %}
+          </div>
+
+          <div class="card-body d-flex flex-column">
+            <h5 class="card-title">{{ post.ps_title }}</h5>
+
+            <p class="card-text flex-grow-1">{{post.two_line_desc}}</p>
+
+            <small class="text-muted mb-2"
+              >{{post.ps_author}} - {{ post.ps_created_at|date:'d M Y' }}
+            </small>
+
+            <a
+              href="{% url 'Post_Details' post.ps_slug %}"
+              class="read-btn align-self-start mt-auto"
+              ><button class="btn btn-primary">Read More</button></a
+            >
+          </div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+
+    {% else %}
+    <div class="text-center py-5">
+      <p class="fs-4 text-muted">There are No Posts created Yet!!</p>
+      {% if user.is_authenticated %}
+      <a href="{% url 'New_Post' %}" class="btn btn-primary"
+        >Click here to Create a Post</a
+      >
+      {% endif %}
+    </div>
+
+    {% endif %} {% if page_ob.has_previous %}
+    <a href="?page={{ page_ob.previous_page_number }}"
+      ><button class="btn btn-info">⬅️ Prev</button></a
+    >
+    {% endif %} Page {{ page_ob.number }} of {{ page_ob.paginator.num_pages }}
+    {% if page_ob.has_next %}
+    <a href="?page={{ page_ob.next_page_number }}"
+      ><button class="btn btn-info">Next ➡️</button></a
+    >
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

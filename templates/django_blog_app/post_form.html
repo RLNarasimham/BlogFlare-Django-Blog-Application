@@ -1,0 +1,69 @@
+{% extends 'django_blog_app/base.html' %} {% block title %}{{ action }} -
+BlogFlare{% endblock %} {% block content %}
+
+<div class="container my-4" style="max-width: 760px">
+  <div class="form-card">
+    <h2 class="mb-4">{{ action }}</h2>
+
+    <form method="POST" enctype="multipart/form-data">
+      {% csrf_token %}
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Post Title</label>
+        {{ form.ps_title }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold"
+          >Slug <small class="text-muted">(URL-friendly title)</small></label
+        >
+        {{ form.ps_slug }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Post Cover Image</label>
+        {{ form.ps_image }}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Post Category</label>
+        {{ form.ps_category }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">
+          Two-line Description of Post
+          <small class="text-muted"
+            >(2-line preview shown on the home page)</small
+          ></label
+        >
+        {{ form.two_line_desc }}
+      </div>
+
+      <div class="mb-3">
+        <label class="form-label fw-semibold">Content of Post</label>
+        {{ form.ps_content }}
+      </div>
+
+      <div class="mb-4">
+        <label class="form-label fw-semibold">Author</label>
+        {{ form.ps_author }}
+      </div>
+
+      <div class="d-flex gap-2">
+        <button type="submit" class="btn btn-primary">Add Post</button>
+        <a href="{% url 'Admin_Dashboard' %}" class="btn btn-primary"
+          >No, Go Back ⬅️</a
+        >
+      </div>
+
+      {% if form.errors %}
+      <div class="alert alert-danger mt-3">
+        Please fix the errors above and try again.
+      </div>
+      {% endif %}
+    </form>
+  </div>
+</div>
+
+{% endblock %}
